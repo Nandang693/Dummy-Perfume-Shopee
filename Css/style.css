@@ -19,6 +19,19 @@ body {
     font-family: sans-serif;
 }
 
+.produkName {
+    position: absolute;
+    top: 15%;
+    left: 40%;
+    font-size: 100px;
+    font-style: oblique;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    z-index: 5;
+    color: goldenrod;
+    text-shadow: 1px 2px 4px black;
+}
+
+
 .mainCont {
     width: 100%;
     height: 100vh;
@@ -33,7 +46,7 @@ body {
     right: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    /* object-fit: cover; */
     z-index: 1;
 }
 
@@ -41,20 +54,195 @@ body {
     position: absolute;
     z-index: 2;
     top: 40%;
-    left: 43%;
-    color: #a35d51;
+    left: 40%;
+    /* color: #a35d51; */
+    color: #fca494;
 }
 
 .textCont h1 {
-    font-size: 53px;
-    text-shadow: 2px 4px 5px rgb(122, 28, 28);
+    font-size: 52px;
+    text-shadow: 1px 2px 3px rgb(122, 28, 28);
 
 }
 .textCont p {
     position: absolute;
     font-size: 25px;
-    font-style: italic;
+    font-style: oblique;
     margin-top: 1px;
-    text-shadow: 3px 3px 5px rgb(134, 92, 92);
+    text-shadow: 1px 2px 2px rgb(134, 92, 92);
 }
+
+
+/* Section keunggulan */
+
+
+.item{
+	box-shadow: 
+		inset var(--itemWidthMinus) var(--itemWidthMinus) 0 #e79586, 
+		inset var(--itemWidth) var(--itemWidthMinus) 0 #FF9B00, 
+		inset var(--itemWidthMinus) var(--itemWidth) 0 #FFE100, 
+		inset var(--itemWidth) var(--itemWidth) 0 #FFC900, 
+		0 0 20px silver;
+	transition: box-shadow ease-in-out .6s, color ease-in-out .5s;	
+	width: var(--itemWidth);
+	height: var(--itemWidth);
+	border-radius: 50%;
+	text-align: center;
+	background: center/50%  no-repeat;
+	cursor: pointer;
+	display: grid;
+	color: white;
+	font-size: calc(var(--itemWidth) / 6);
+	grid-row:  2 / 3;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.item::after {
+    content: attr(data-hover);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #000000;
+    font-size: calc(var(--itemWidth) / 8);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    text-align: center;
+    padding: 20px;
+    text-shadow: 0.5px 1px 1px black;
+}
+
+
+.item:hover{
+    box-shadow: 
+        inset 0 0 0 transparent, 
+        inset 0 0 0 transparent, 
+        inset 0 0 0 transparent, 
+        inset 0 0 0 transparent, 
+        0 0 20px silver;
+}
+
+
+.item:hover span {
+    opacity: 0;
+}
+
+
+.item:hover::after {
+    opacity: 1;
+}
+
+
+.sectionKeunggulan{ 
+    --itemWidth: min(300px, 30vw); 
+    --itemWidthMinus: calc(-1 * var(--itemWidth)); 
+    height: max-content; 
+    width: max-content; 
+    display: grid; 
+    grid-template-rows: 
+    repeat(2, max-content); 
+    grid-template-columns: repeat(3, calc(3vw + var(--itemWidth))); 
+    font-family: 'Averia Serif Libre'; 
+    margin-top: 130px; 
+    margin-bottom: 250px; 
+    gap: 50px; }
+
+.item > span {
+	width: 80%;
+	user-select: none; -moz-user-select: none; -webkit-user-select: none;
+}
+
+
+
+
+body * { place-self: center;}
+body {
+	display: grid;
+	height: 100vh;
+}
+
+
+/* Produk section */
+
+.produkSection{
+    background-color: var(--fourth);
+    width: 100%;
+    padding-bottom: 50px;
+    margin-bottom: 100px;
+}
+
+.produkSection h1 {
+    margin-bottom: 150px;
+    margin-top: 100px;
+    font-size: 50px;
+}
+
+.produkCont {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1em;
+    row-gap: 100px;
+}
+
+
+.produk {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--backup1) ;
+}
+
+.produk img {
+    width: 300px;
+    height: 350px;
+}
+
+.produk h3 {
+    background-color: var(--bakcup4);
+    border-radius: 30%;
+    padding: 15px;
+    font-size: 2rem;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.produk p {
+    margin-top: 2px;
+    font-style: oblique;
+    text-shadow: 0.5px 0.5px 5px var(--primary);
+}
+
+.produk button {
+    background-color: var(--bakcup4);
+    font-size: 15px;
+    padding: 15px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    box-shadow: 1px 2px 2px black;
+    transition: all 0.3s ease;
+}
+
+.produk button:hover {
+    cursor: pointer;
+    background-color: var(--bakcup3);
+    border-radius: 0px;
+    box-shadow: 3px 3px 1px black;
+}
+
+
+.footer {
+    display: flex;
+    height: 80px;
+    background-color: var(--bakcup4);
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+
+
 
